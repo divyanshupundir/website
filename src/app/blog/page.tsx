@@ -4,7 +4,7 @@ import { getAllPosts, type PostData } from "@/lib/posts/data";
 function PostListItem(data: PostData) {
   return (
     <Link href={`/blog/${data.id}`}>
-      <div className="space-y-2 transition-colors duration-500 hover:text-primary">
+      <div className="hover:text-primary space-y-2 transition-colors duration-500">
         <div className="text-xs sm:text-sm">{data.date}</div>
         <p className="text-lg sm:text-xl">{data.title}</p>
       </div>

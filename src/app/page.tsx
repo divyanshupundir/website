@@ -4,7 +4,7 @@ import Link from "next/link";
 function Item({ first, second }: { first: string; second: string }) {
   return (
     <p className="text-xs sm:text-sm">
-      {first} <span className="font-bold text-lg sm:text-xl">{second}</span>
+      {first} <span className="text-lg font-bold sm:text-xl">{second}</span>
     </p>
   );
 }
@@ -20,8 +20,8 @@ function ItemWithLink({
 }) {
   return (
     <Link href={link}>
-      <p className="text-xs transition-colors duration-500 hover:text-primary sm:text-sm">
-        {first} <span className="font-bold text-lg sm:text-xl">{second}</span>
+      <p className="hover:text-primary text-xs transition-colors duration-500 sm:text-sm">
+        {first} <span className="text-lg font-bold sm:text-xl">{second}</span>
       </p>
     </Link>
   );
@@ -36,7 +36,7 @@ export default function HomePage() {
         fill
         className="h-full w-full object-cover"
       />
-      <div className="absolute h-full w-full bg-linear-to-r from-background/90 to-background/70" />
+      <div className="from-background/90 to-background/70 absolute h-full w-full bg-linear-to-r" />
       <div className="absolute">
         <h1 className="m-4 text-4xl sm:m-8 sm:text-6xl">Divyanshu Pundir</h1>
         <div className="m-4 flex flex-col gap-4 sm:m-8 sm:flex-row sm:gap-8">

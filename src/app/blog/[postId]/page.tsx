@@ -27,7 +27,7 @@ export default async function PostPage({
         <div className="m-4 border p-8 sm:min-w-[600px]">
           <div className="flex flex-col">
             <div className="text-xs sm:text-sm">{data.date}</div>
-            <div className="mt-2 font-semibold text-lg sm:text-xl">
+            <div className="mt-2 text-lg font-semibold sm:text-xl">
               {data.title}
             </div>
             <div className="mt-4">This post is hosted on an external site</div>
@@ -36,13 +36,13 @@ export default async function PostPage({
                 variant="outline"
                 nativeButton={false}
                 render={<Link href="/blog">Back</Link>}
-                className="transition-colors duration-500 hover:bg-primary"
+                className="hover:bg-primary transition-colors duration-500"
               />
               <Button
                 variant="outline"
                 nativeButton={false}
                 render={<Link href={data?.externalLink}>Continue</Link>}
-                className="transition-colors duration-500 hover:bg-primary"
+                className="hover:bg-primary transition-colors duration-500"
               />
             </div>
           </div>
