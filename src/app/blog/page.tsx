@@ -1,13 +1,30 @@
 import Link from "next/link";
 import { getAllPosts, type PostData } from "@/lib/posts/data";
 
+function PostListItemContent({
+  date,
+  title,
+}: Pick<PostData, "date" | "title">) {
+  return (
+    <div className="hover:text-primary space-y-2 transition-colors duration-500">
+      <div className="text-xs sm:text-sm">{date}</div>
+      <p className="text-lg sm:text-xl">{title}</p>
+    </div>
+  );
+}
+
 function PostListItem(data: PostData) {
+  if (data.externalLink) {
+    return (
+      <a href={data.externalLink} target="_blank" rel="noopener noreferrer">
+        <PostListItemContent date={data.date} title={data.title} />
+      </a>
+    );
+  }
+
   return (
     <Link href={`/blog/${data.id}`}>
-      <div className="hover:text-primary space-y-2 transition-colors duration-500">
-        <div className="text-xs sm:text-sm">{data.date}</div>
-        <p className="text-lg sm:text-xl">{data.title}</p>
-      </div>
+      <PostListItemContent date={data.date} title={data.title} />
     </Link>
   );
 }
