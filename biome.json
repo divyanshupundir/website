@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "ignoreUnknown": false,
@@ -30,10 +30,9 @@
       "suspicious": { "noDocumentCookie": "off" },
       "complexity": { "useLiteralKeys": "off" },
       "nursery": {
-        "useSortedClasses": {
+        "useTailwindSortedClasses": {
           "level": "error",
-          "fix": "safe",
-          "options": { "attributes": ["className"], "functions": ["cn"] }
+          "fix": "safe"
         }
       },
       "correctness": {
@@ -59,5 +58,6 @@
   },
   "javascript": { "formatter": { "quoteStyle": "double" } },
   "assist": { "enabled": true },
-  "css": { "parser": { "tailwindDirectives": true } }
+  "css": { "parser": { "tailwindDirectives": true } },
+  "tailwind": { "attributes": ["class", "className"], "mergeFunctions": ["cn"] }
 }
