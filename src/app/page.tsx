@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Sculpture } from "./particles/sculpture";
 
 function Item({ first, second }: { first: string; second: string }) {
   return (
@@ -29,23 +29,19 @@ function ItemWithLink({
 
 export default function HomePage() {
   return (
-    <main className="h-screen w-screen">
-      <Image
-        src="/home.jpg"
-        alt="Home"
-        fill
-        className="h-full w-full object-cover"
-      />
-      <div className="from-background/90 to-background/70 absolute h-full w-full bg-linear-to-r" />
-      <div className="absolute">
-        <h1 className="m-4 text-4xl sm:m-8 sm:text-6xl">Divyanshu Pundir</h1>
-        <div className="m-4 flex flex-col gap-4 sm:m-8 sm:flex-row sm:gap-8">
+    <main className="relative grid min-h-svh grid-rows-[auto_1fr_auto] overflow-clip p-4 sm:p-8">
+      <header className="relative z-10 w-fit">
+        <h1 className="text-4xl max-[340px]:text-[10vw] sm:text-6xl">
+          Divyanshu Pundir
+        </h1>
+        <div className="mt-4 flex flex-col gap-4 sm:mt-8 sm:flex-row sm:gap-8">
           <Item first="Software" second="Engineer" />
           <Item first="Product" second="Developer" />
           <Item first="Startup" second="Founder" />
         </div>
-      </div>
-      <div className="absolute bottom-0 m-4 flex flex-col gap-4 sm:m-8 sm:flex-row sm:gap-8">
+      </header>
+      <Sculpture />
+      <nav className="relative row-start-3 flex w-fit flex-col items-start gap-4 sm:flex-row sm:gap-8">
         <ItemWithLink first="Read" second="Blog" link="/blog" />
         <ItemWithLink
           first="Follow"
@@ -62,7 +58,7 @@ export default function HomePage() {
           second="Behance"
           link="https://www.behance.net/divyanshupundir"
         />
-      </div>
+      </nav>
     </main>
   );
 }
