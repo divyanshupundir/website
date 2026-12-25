@@ -7,6 +7,7 @@ struct Scene {
 @group(0) @binding(0) var<uniform> scene: Scene;
 
 const tau = 6.2831853;
+const strandLength = 2048u;
 
 fn random(seed: u32) -> f32 {
   var n = seed * 747796405u + 2891336453u;
@@ -54,11 +55,11 @@ struct Particle {
 
 @vertex fn vs_main(@builtin(vertex_index) v: u32, @builtin(instance_index) i: u32) -> Particle {
   let t = 16.0 + scene.time * 0.65;
-  let strand = i / 1024u;
+  let strand = i / strandLength;
   let seed = random(strand);
   let dust = random(i) > 0.86;
   let scatter = select(0.0006, 0.45 * pow(random(i + 2u), 3.0), dust);
-  let u = tau * ((f32(i % 1024u) + seed + random(i + 1u) * 0.18) / 1024.0) + t * 0.073;
+  let u = tau * ((f32(i % strandLength) + seed + random(i + 1u) * 0.18) / f32(strandLength)) + t * 0.073;
   let a = tau * f32(strand) / 144.0;
 
   var p = vec3f(0);
@@ -83,10 +84,10 @@ struct Particle {
   let depth = smoothstep(-0.65, 0.62, xz.y);
   let glow = 0.5 + 0.5 * cos(3.0 * a + 2.0 * u - t * 0.54);
   let filament = pow(seed, 4.0);
-  let brightness = (0.10 + 0.65 * depth) * (0.21 + 1.5 * filament + 0.29 * glow);
+  let brightness = (0.12 + 0.75 * depth) * (0.21 + 1.5 * filament + 0.29 * glow);
   let heat = glow * glow * (0.24 + 0.76 * filament);
   let color = mix(vec3f(1.0, 0.16, 0.036), vec3f(1.0, 0.84, 0.64), heat);
-  let size = 0.0031 + 0.0014 * random(i + 6u) + scatter * 0.003;
+  let size = 0.0019 + 0.0008 * random(i + 6u) + scatter * 0.0018;
   let corners = array(vec2f(-1, -1), vec2f(3, -1), vec2f(-1, 3));
   let offset = corners[v];
   return Particle(vec4f(center + offset * size, 0, 1), offset, color * brightness);
